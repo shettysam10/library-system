@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Portal - Sapthagiri Library</title>
+    <link rel="icon" href="data:,">
+    
+    <!-- Link to your master CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Sapthagiri <span>Library</span></h1>
+        <!-- "Back to Library" button matches the new style -->
+        <a href="index.html" class="staff-link">Back to Library</a>
+    </header>
+
+    <main class="container">
+        <!-- Sleek Login Card -->
+        <section id="login-section" class="staff-card">
+            <h2>Staff Login</h2>
+            <p>Enter your administrator credentials</p>
+            
+            <div id="login-error" style="display: none;">Invalid email or password</div>
+            
+            <input type="email" id="staff-email" placeholder="Email Address">
+            <input type="password" id="staff-password" placeholder="Password">
+            <button class="borrow-btn" onclick="loginStaff()">Login to Portal</button>
+        </section>
+
+        <!-- Dashboard Section (Hidden until login) -->
+        <section id="staff-dashboard" style="display: none;">
+            <div class="dashboard-header">
+    <h2>Active Transactions</h2>
+    <div style="display: flex; gap: 15px;">
+        <a href="analytics.html" class="return-btn" style="text-decoration: none;">View Analytics</a>
+        <button class="btn-cancel" onclick="logoutStaff()">Logout</button>
+    </div>
+</div>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Book Title</th>
+                            <th>Student</th>
+                            <th>Roll No</th>
+                            <th>Borrow Date</th>
+                            <th>Due Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dashboard-table-body">
+                        <!-- Javascript will inject the receipts here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Connect your Javascript -->
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sapthagiri Central Portal</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Bento Box Grid Styles */
+        .hub-container {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .hub-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .hub-header h1 {
+            font-size: 42px;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        .hub-header p {
+            color: var(--text-muted);
+            font-size: 18px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        /* The Portal Cards */
+        .portal-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Glowing gradient hover effect */
+        .portal-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+            background: var(--border);
+            transition: all 0.4s;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-8px);
+            background: var(--surface-hover);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.8), 0 0 30px rgba(16, 185, 129, 0.15);
+        }
+
+        .portal-card:hover::before {
+            background: var(--primary);
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        .card-icon {
+            font-size: 32px;
+            margin-bottom: 20px;
+            background: var(--bg-color);
+            width: 60px; height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            transition: all 0.4s;
+        }
+
+        .portal-card:hover .card-icon {
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+        }
+
+        .card-title {
+            color: var(--text-main);
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+            margin: 0 0 10px 0;
+            transition: color 0.3s;
+        }
+
+        .portal-card:hover .card-title {
+            color: var(--primary);
+        }
+
+        .card-desc {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* Quick Status Indicator */
+        .status-dot {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            box-shadow: 0 0 10px var(--primary);
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hub-container">
+        <div class="hub-header">
+            <h1>Sapthagiri <span>Central</span></h1>
+            <p>University Systems Directory</p>
+        </div>
+
+        <div class="bento-grid">
+            <a href="index.html" class="portal-card">
+                <div class="status-dot"></div>
+                <div class="card-icon">📚</div>
+                <h2 class="card-title">Student Library Catalog</h2>
+                <p class="card-desc">Browse the university vault, search for available books, and instantly borrow assets via the secure portal.</p>
+            </a>
+
+            <a href="staff.html" class="portal-card">
+                <div class="card-icon">🔐</div>
+                <h2 class="card-title">Admin Staff Portal</h2>
+                <p class="card-desc">Restricted access. Process book returns, manage inventory, and oversee active student transactions.</p>
+            </a>
+
+            <a href="analytics.html" class="portal-card">
+                <div class="card-icon">📊</div>
+                <h2 class="card-title">Live Analytics Vault</h2>
+                <p class="card-desc">Real-time database metrics, active borrower tracking, and system uptime monitoring.</p>
+            </a>
+
+            <a href="architecture.html" class="portal-card">
+                <div class="card-icon">⚙️</div>
+                <h2 class="card-title">System Architecture</h2>
+                <p class="card-desc">View the full-stack engineering documentation, API routing, and database schema powering this platform.</p>
+            </a>
+        </div>
+        
+        <div style="text-align: center; margin-top: 60px; color: var(--text-muted); font-family: monospace;">
+            SYSTEM STATUS: ONLINE // ALL SYSTEMS NOMINAL
+        </div>
+    </div>
+
+</body>
+</html>

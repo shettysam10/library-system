@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sapthagiri Library</title>
+    <link rel="icon" href="data:,">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="fetchBooks()">
+
+    <header>
+        <h1>Sapthagiri <span>Library</span></h1>
+        <a href="staff.html" class="staff-link">Staff Portal</a>
+    </header>
+
+    <div class="landing-hero">
+        <h1 class="landing-title">Sapthagiri <span>Library</span></h1>
+        
+        <div class="landing-quote">
+            "The only thing that you absolutely have to know, is the location of the library."
+            <span class="author">— Albert Einstein</span>
+        </div>
+
+        <a href="#catalog-section" class="scroll-down-btn">
+            Explore the Vault
+            <span class="scroll-arrow">↓</span>
+        </a>
+    </div>
+
+    <main id="catalog-section" class="container" style="padding-top: 80px; min-height: 100vh;">
+        <div class="hero-section" style="padding-top: 0;">
+            <h2>Discover your next read.</h2>
+            <p>Search the university catalog and borrow instantly.</p>
+            
+            <div class="search-container">
+                <input type="text" id="search-bar" placeholder="Search by book title or author..." onkeyup="searchBooks()">
+            </div>
+        </div>
+
+        <div id="books-container">
+            <p style="text-align: center; color: #64748b; font-weight: 500; font-size: 18px; margin-top: 40px;">
+                Connecting to secure database...
+            </p>
+        </div>
+    </main>
+
+    <div id="modal-overlay" onclick="closeModal()"></div>
+    <div id="borrow-modal">
+        <h3>Borrow Book</h3>
+        <input type="hidden" id="modal-book-id">
+        <input type="text" id="student-name" placeholder="Student Name" required>
+        <input type="text" id="student-roll" placeholder="Roll No (e.g. 1NT21CS...)" required>
+        <div class="modal-buttons">
+            <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+            <button class="btn-confirm" onclick="submitBorrow()">Confirm</button>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 40px; margin-top: 40px; border-top: 1px solid var(--border);">
+        <a href="architecture.html" style="color: var(--text-muted); text-decoration: none; font-size: 14px; transition: color 0.3s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-muted)'">
+            View System Architecture [📄]
+        </a>
+    </footer>
+    
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Vault - Sapthagiri Library</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Extra styles just for the Analytics Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .metric-card {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid var(--border);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+            background: var(--primary);
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .metric-title {
+            color: var(--text-muted);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .metric-value {
+            font-family: 'Poppins', sans-serif;
+            font-size: 48px;
+            color: var(--text-main);
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+            margin: 0;
+        }
+
+        .metric-trend {
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 13px;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        /* Server Status Pulse */
+        .live-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 50px;
+            color: var(--text-muted);
+            font-family: monospace;
+        }
+
+        .pulse-dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+            100% { transform: scale(0.95); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Sapthagiri <span>Analytics</span></h1>
+        <a href="staff.html" class="staff-link">Back to Dashboard</a>
+    </header>
+
+    <main class="container">
+        <div class="hero-section" style="padding: 40px 0 20px 0;">
+            <h2>System Overview</h2>
+            <p>Real-time library infrastructure and asset metrics.</p>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-title">Total Catalog Assets</div>
+                <h3 class="metric-value">1,248</h3>
+                <div class="metric-trend">↑ 12 New This Month</div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-title">Active Borrowers</div>
+                <h3 class="metric-value" id="active-users">42</h3>
+                <div class="metric-trend">High Traffic</div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-title">System Uptime</div>
+                <h3 class="metric-value">99.9%</h3>
+                <div class="metric-trend" style="color: #94a3b8; background: #1e293b;">Optimal</div>
+            </div>
+        </div>
+
+        <div class="live-status">
+            <div class="pulse-dot"></div>
+            <span>SERVER SECURE // SUPABASE CONNECTED // PORT 8000 ACTIVE</span>
+        </div>
+    </main>
+
+    <script>
+        // THE REAL DATABASE CONNECTION
+        async function fetchLiveAnalytics() {
+            try {
+                // Call your new Python endpoint
+                const response = await fetch("http://127.0.0.1:8000/analytics/active");
+                const data = await response.json();
+                
+                // Update the giant glowing number on the screen
+                const usersElement = document.getElementById("active-users");
+                usersElement.innerText = data.active_borrowers;
+                
+            } catch (err) {
+                console.error("Could not fetch live analytics:", err);
+            }
+        }
+
+        // 1. Run it instantly when the page loads
+        fetchLiveAnalytics();
+        
+        // 2. Ping the database every 5 seconds to keep it "Live" without refreshing
+        setInterval(fetchLiveAnalytics, 5000);
+    </script>
+</body>
+</html>
